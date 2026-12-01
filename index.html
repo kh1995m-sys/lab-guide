@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water Analysis Lab Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a teaching lab: clear, exact, calm
+   IDEA a lab bench card: a rack of standard flasks coloured like the real developed solutions
+   PICTURE the flask rack (blank + 10 standards, tinted by concentration, grouped) and the live calibration curve
+   COLOUR UTAS blue band, white panels, UTAS orange for actions; liquids in the real colours (azo pink, molybdenum blue)
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT blue band with logo, tabs and role switch; rack + key facts; then technician cards or student procedure + results */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0a1330);--panel:light-dark(#ffffff,#121d42);--ink:light-dark(#0f1a3a,#e8ecf8);--mute:light-dark(#55607d,#a6b0cc);--line:light-dark(#d9deea,#27345e);--blue:#233f8f;--band:light-dark(#233f8f,#0e1d4f);--orange:#f39200;--orange-ink:light-dark(#a65f00,#ffb547);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80);--acc:#d6336c;--acc-soft:light-dark(#fde7ef,#3a1830)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:700;margin-bottom:6px}
+h3{font-size:18px;font-weight:700}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.logo{background:#fff;border-radius:10px;padding:6px 10px;display:flex;align-items:center}
+.logo img{height:52px;width:auto;display:block}
+.course{font-size:14px;opacity:.9;text-align:right}
+.course b{display:block;font-size:16px}
+.hero{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-top:22px}
+.hero p{margin:6px 0 0;max-width:60ch;opacity:.9}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{font:600 15px "Red Hat Text",sans-serif;color:#fff;background:transparent;border:0;border-radius:9px;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.seg button:hover{background:rgba(255,255,255,.2)}
+.seg button[aria-pressed=true]:hover{background:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rackband{background:var(--panel);border-bottom:1px solid var(--line)}
+.rackgrid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.fig{position:relative;min-height:230px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Red Hat Text",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}
+.fact{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact span{display:block;font-size:13px;color:var(--mute)}
+.fact b{font:700 18px "Red Hat Display",sans-serif;white-space:nowrap}
+.cap{font-size:14px;color:var(--mute);margin:4px 0 0}
+main .band{padding-top:28px}
+.sechead{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.sechead p{margin:0;color:var(--mute);max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.done{border-color:var(--ok)}
+.chead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 15px "Red Hat Display",sans-serif}
+.chead .t{flex:1}
+.formula{font-size:14px;color:var(--mute)}
+.volrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.volrow label{font-size:14px;color:var(--mute)}
+.inp{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.inp input{font:600 16px "Red Hat Text",sans-serif;width:6.5em;border:0;background:transparent;color:var(--ink);padding:10px 4px 10px 12px;min-height:44px}
+.inp span{padding-right:12px;color:var(--mute);font-size:14px;white-space:nowrap}
+.amts{display:flex;flex-wrap:wrap;gap:8px 22px}
+.amt b{font:800 clamp(24px,3vw,30px) "Red Hat Display",sans-serif;color:var(--acc);white-space:nowrap}
+.amt span{display:block;font-size:13px;color:var(--mute)}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:3px 0}
+.special{background:var(--acc-soft);border-radius:12px;padding:10px 14px}
+.special h4{margin:0 0 4px;font:700 14px "Red Hat Display",sans-serif;color:var(--acc)}
+.special ul{margin:0;padding-left:18px;font-size:15px}
+.store{font-size:14px;color:var(--mute)}
+.fix{font-size:14px;border-left:4px solid var(--bad);padding:4px 10px;color:var(--bad);font-weight:500}
+.tick{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px;margin-top:auto}
+.tick input{width:22px;height:22px;accent-color:var(--ok)}
+.btn{font:600 15px "Red Hat Text",sans-serif;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--orange)}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.progress{display:flex;align-items:center;gap:12px;font-weight:600}
+.pbar{width:160px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ok)}
+.tablebox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:80px}
+.meter i{display:block;height:100%;border-radius:4px}
+.st-ok{color:var(--ok);font-weight:700;white-space:nowrap}
+.st-bad{color:var(--bad);font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.groupbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.gbtn{font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.gbtn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.flasktab th{white-space:nowrap}
+.flasktab td{font-size:15px}
+.flasktab td.c{text-align:center}
+.flasktab tr.std td{font-weight:700}
+.steplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steplist li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:flex-start}
+.steplist li.on{opacity:.6}
+.steplist li.on .stxt{text-decoration:line-through}
+.steplist input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.stxt{flex:1}
+.timer{display:flex;align-items:center;gap:8px;flex:none}
+.timer b{font:700 20px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.timer b.end{color:var(--bad)}
+.timer .btn{min-height:40px;padding:0 12px}
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px}
+.absin{width:6em}
+.absin input{width:5.2em;padding:8px 4px 8px 10px;min-height:40px}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.chartbox .fig{min-height:400px}
+@media(max-width:600px){.chartbox .fig{min-height:300px}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{font:800 clamp(22px,2.6vw,28px) "Red Hat Display",sans-serif;white-space:nowrap}
+.kpi b.big{color:var(--acc)}
+.kpi small{display:block;font-size:13px;color:var(--mute)}
+.flag{font-size:14px;color:var(--bad);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.hide{display:none!important}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:900px){.rackgrid,.res,.two{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.course{text-align:left}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.logo img{height:42px}.flasktab{font-size:13px}th,td{padding:6px 4px}.timer b{font-size:17px}.steplist li{flex-wrap:wrap}.timer{width:100%;justify-content:flex-end}}
+@media(prefers-reduced-motion:no-preference){.liq{transition:fill .5s,fill-opacity .5s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><img alt="University of Technology and Applied Sciences, Muscat" src="data:image/jpeg;base64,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"></div>
+      <div class="course"><b>Aquatic Environment · ASES4102</b>Department of Applied Sciences · Environmental Sciences</div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1 id="title">Water Analysis Lab Guide</h1>
+        <p id="sub">Colorimetric determination in fresh water and sea water.</p>
+      </div>
+      <div class="ctrls">
+        <div class="seg" role="group" aria-label="Experiment" id="expSeg"></div>
+        <div class="seg" role="group" aria-label="View" id="roleSeg">
+          <button type="button" id="r-tech" data-role="tech">Technician · preparation</button>
+          <button type="button" id="r-stu" data-role="stu">Student · procedure &amp; results</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band rackband">
+  <div class="wrap rackgrid">
+    <div>
+      <div class="fig" id="rack" aria-label="Standard flasks for the calibration curve"></div>
+      <p class="cap">Blank + 10 standards, shaded like the developed colour. Each group makes one pair; tap a pair to open that group.</p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<main>
+  <!-- TECHNICIAN -->
+  <section class="band" id="tech">
+    <div class="wrap">
+      <div class="sechead">
+        <div><h2>Prepare the reagents</h2><p>Change any volume and the amounts and steps update. Tick each solution when it is ready.</p></div>
+        <div class="progress"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span><button class="btn" type="button" id="resetTicks">Reset ticks</button></div>
+      </div>
+      <div class="cards" id="cards"></div>
+
+      <div class="two">
+        <div>
+          <div class="sechead"><div><h2>Is it enough?</h2><p>For 5 groups × 5 flasks, with a spare margin.</p></div>
+            <div class="volrow"><label for="spare">Spare</label><span class="inp"><input id="spare" type="number" min="0" max="200" step="5"><span>%</span></span></div></div>
+          <div class="tablebox"><table id="qty"></table></div>
+        </div>
+        <div>
+          <div class="sechead"><div><h2>Group plan</h2><p>Working solution needed for each group's standards.</p></div></div>
+          <div class="tablebox"><table id="plan"></table></div>
+          <p class="note" id="planNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT -->
+  <section class="band hide" id="stu">
+    <div class="wrap">
+      <div class="sechead"><div><h2>Your group's procedure</h2><p id="stuSub"></p></div></div>
+      <div class="groupbar" id="groupbar"></div>
+      <div class="tablebox"><table class="flasktab" id="flasktab"></table></div>
+
+      <h3 style="margin:24px 0 10px">Step by step</h3>
+      <ol class="steplist" id="steps"></ol>
+
+      <div class="sechead" style="margin-top:34px"><div><h2>Results &amp; calibration curve</h2><p>Enter the class absorbances for all 10 standards, then your two samples.</p></div>
+        <div class="ctrls"><button class="btn" type="button" id="clearRes">Clear readings</button><button class="btn" type="button" id="exRes">Load example</button><button class="btn pri" type="button" id="copyRes">Copy results</button></div></div>
+      <p class="note" id="exNote"></p>
+      <div class="res">
+        <div class="tablebox"><table id="absTab"></table></div>
+        <div class="chartbox">
+          <div class="fig" id="curve" aria-label="Calibration curve"></div>
+          <div class="kpis" id="kpis"></div>
+          <p class="note" id="resNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band"><div class="wrap">Practical Activities No. 7 (phosphate) and No. 8 (nitrate). Amounts follow the course handouts and Standard Methods 4500-P E. Readings and ticks are kept in this browser only.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'–';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FLASKS=25;
+
+const EXP={
+ nitrate:{
+  name:'Nitrate',full:'Nitrate-nitrogen (Activity No. 8)',sub:'Zinc reduces nitrate to nitrite, which forms a pink azo dye with sulfanilic acid and NED. Read at 550 nm.',
+  color:'#d6336c',soft:'#fde7ef',unit:'ppm NO₃⁻',alt:{name:'NO₃⁻-N',k:14.01/62.00},
+  lambda:'550 nm',stock:'500 ppm NO₃⁻',working:50,flask:50,sample:25,wait:'5 min',
+  stds:[1,1.5,2,2.5,3,4,5,6,8,10],
+  limit:'WHO guideline: 50 mg/L NO₃⁻ (about 11 mg/L NO₃⁻-N).',
+  ex:[0.051,0.071,0.098,0.116,0.144,0.183,0.232,0.272,0.365,0.447],exS:[0.212,0.118],
+  reagents:[
+   {id:'n1',name:'Stock solution A · 500 ppm NO₃⁻',formula:'Potassium nitrate, anhydrous · KNO₃',vol:250,u:'mL',
+    amt:v=>[[500*v/1e6*101.10/62.00,3,'g KNO₃']],
+    steps:v=>[`Weigh ${f(500*v/1e6*101.10/62.00,3)} g KNO₃ on the analytical balance.`,`Transfer to a ${v}-mL volumetric flask and dissolve in about ${Math.round(v*.4)} mL dist. water.`,'Make up to the mark, stopper and invert 10–15 times.'],
+    special:['Dry the KNO₃ at 105 °C overnight and cool in a desiccator before weighing.','Record the exact mass: real ppm = mass (g) × 613,250 ÷ volume (mL).','It is ppm NO₃⁻, not ppm KNO₃. 500 ppm NO₃⁻ = 113 ppm NO₃⁻-N.'],
+    store:'Glass bottle in the fridge; keeps several weeks.',
+    fix:'Requisition form said 0.408 g in 250 mL. That makes 1000 ppm. Use the amount above.',
+    need:(V,m)=>V.n2*50/500*m},
+   {id:'n2',name:'Working solution B · 50 ppm NO₃⁻',formula:'From stock solution A',vol:250,u:'mL',
+    amt:v=>[[v*50/500,1,'mL of stock A']],
+    steps:v=>[`Pipette ${f(v*50/500,1)} mL of stock A with a volumetric pipette.`,`Transfer to a ${v}-mL volumetric flask.`,'Make up to the mark, stopper and invert.'],
+    special:['Use a volumetric pipette, not a cylinder: every standard depends on this dilution.','Prepare fresh on the lab day.'],
+    store:'Make on the day; do not keep.',
+    need:(V,m,E)=>E.stds.reduce((a,c)=>a+c*E.flask/E.working,0)*m},
+   {id:'n3',name:'Dilute HCl (1:4)',formula:'Conc. hydrochloric acid · HCl (~37%)',vol:100,u:'mL',
+    amt:v=>[[v/5,1,'mL conc. HCl'],[v*4/5,1,'mL dist. water']],
+    steps:v=>[`Put ${f(v*4/5,1)} mL dist. water in a beaker.`,`Slowly add ${f(v/5,1)} mL conc. HCl while stirring.`,'Cool and pour into a labelled bottle.'],
+    special:['Fume hood, gloves and goggles.','Always add acid to water.','1:4 = 1 part acid + 4 parts water.'],
+    store:'Glass bottle; keeps indefinitely.',need:(V,m)=>FLASKS*m},
+   {id:'n4',name:'Sulfanilic acid solution',formula:'Sulfanilic acid · C₆H₇NO₃S',vol:100,u:'mL',
+    amt:v=>[[.6*v/100,2,'g sulfanilic acid']],
+    steps:v=>[`Weigh ${f(.6*v/100,2)} g into a beaker.`,`Add about ${Math.round(v*.7)} mL hot dist. water (70–80 °C) and stir until dissolved.`,'Cool to room temperature.',`Transfer to a ${v}-mL volumetric flask, rinse the beaker in, make up to the mark.`],
+    special:['Needs hot water: it dissolves very slowly in cold water.','Dissolve in a beaker, never heat a volumetric flask.','Cool completely before making up to the mark.'],
+    store:'Brown glass bottle, room temperature; keeps months.',need:(V,m)=>FLASKS*m},
+   {id:'n5',name:'Zn/NaCl reducing mixture',formula:'Zinc powder · Zn + sodium chloride · NaCl (1 : 200)',vol:40,u:'g NaCl',
+    amt:v=>[[v/200,3,'g Zn powder'],[v+v/200,1,'g total mixture']],
+    steps:v=>['Grind the NaCl fine in a dry mortar.',`Weigh ${f(v/200,3)} g Zn powder and ${f(v,1)} g NaCl into a dry bottle with a tight lid.`,'Shake for several minutes until completely even.'],
+    special:['Everything must be dry: bottle, spatula and cylinder.','Zinc is heavy and settles. Shake the bottle again before every portion.','Give every bottle exactly 1 mL (dry 10-mL cylinder). The amount of zinc controls the reduction.','Keep zinc powder away from acids and flames.'],
+    store:'Dry, tightly closed bottle.',need:(V,m)=>FLASKS*1.2*m,needU:'g',have:v=>v+v/200},
+   {id:'n6',name:'NED reagent',formula:'N-(1-naphthyl)ethylenediamine dihydrochloride · C₁₂H₁₄N₂·2HCl',vol:100,u:'mL',
+    amt:v=>[[.6*v/100,3,'g NED'],[v/100,1,'mL conc. HCl']],
+    steps:v=>[`Put about ${Math.round(v/2)} mL dist. water in a ${v}-mL volumetric flask.`,`Add ${f(v/100,1)} mL conc. HCl (fume hood).`,`Add ${f(.6*v/100,3)} g NED and swirl until dissolved.`,'Make up to the mark and mix.'],
+    special:['Light-sensitive: amber bottle or wrap in foil.','Keep in the fridge and use within about a week.','Throw away if it turns brown.','Toxic: gloves, avoid dust and skin contact.'],
+    store:'Amber bottle, fridge, about 1 week.',need:(V,m)=>FLASKS*m},
+   {id:'n7',name:'Sodium acetate · 2 M',formula:'Sodium acetate · CH₃COONa (check anhydrous or ·3H₂O)',vol:100,u:'mL',
+    amt:v=>[[2*v/1000*82.03,2,'g anhydrous'],[2*v/1000*136.08,2,'g if trihydrate']],
+    steps:v=>['Check the bottle: anhydrous or trihydrate.','Weigh the matching amount above.',`Dissolve in about ${Math.round(v*.6)} mL dist. water in a ${v}-mL volumetric flask.`,'Let it return to room temperature, then make up to the mark.'],
+    special:['Trihydrate needs about 1.66 × the anhydrous mass.','The solution cools as it dissolves: wait before filling to the mark.'],
+    store:'Bottle at room temperature; keeps months.',need:(V,m)=>FLASKS*m}
+  ],
+  plan:[[1,1.5],[2,2.5],[3,4],[5,6],[8,10]],
+  bottle:'polyethylene bottle',
+  rows:(a,b)=>[
+   ['Start with',`${a} mL working soln.`,`${b} mL working soln.`,'25 mL fresh water','25 mL sea water','25 mL dist. water'],
+   ['Add','25 mL dist. water','25 mL dist. water','–','–','–'],
+   ['Add','1 mL HCl (1:4)','1 mL HCl (1:4)','1 mL HCl (1:4)','1 mL HCl (1:4)','1 mL HCl (1:4)'],
+   ['Add','1 mL sulfanilic','1 mL sulfanilic','1 mL sulfanilic','1 mL sulfanilic','1 mL sulfanilic'],
+   ['Add last','1 mL Zn/NaCl','1 mL Zn/NaCl','1 mL Zn/NaCl','1 mL Zn/NaCl','1 mL Zn/NaCl']],
+  steps:[
+   ['Label 5 polyethylene bottles: Std A, Std B, Fresh, Sea, Blank. Label 5 × 50-mL volumetric flasks the same way.'],
+   ['Fill the bottles as in the table: standards, samples and blank, then 1 mL HCl (1:4) and 1 mL sulfanilic acid in each. Swirl.'],
+   ['Shake the Zn/NaCl bottle. Add 1 mL (dry 10-mL cylinder) to each bottle, starting the timer at the first one.'],
+   ['Swirl on the mechanical shaker for exactly 7 minutes. Same time for every bottle.',420],
+   ['Filter immediately through filter paper into the matching 50-mL volumetric flask. Rinse the bottle and filter with a little dist. water, staying below the mark.'],
+   ['Add 1 mL NED, then 1 mL 2 M sodium acetate. Make up to the mark, stopper and invert 10 times.'],
+   ['Wait at least 5 minutes for the pink colour to develop.',300],
+   ['Zero the spectrophotometer with your blank at 550 nm. Read Std A, Std B, then the samples.'],
+   ['Write your two standard absorbances on the board for the class and enter all readings below.']]
+ },
+ phosphate:{
+  name:'Phosphate',full:'Phosphate (Activity No. 7)',sub:'Phosphate forms an antimony-phosphomolybdate complex that ascorbic acid reduces to an intense blue. Read at 880 nm.',
+  color:'#1f5fbf',soft:'#e3edfb',unit:'mg P/L',alt:{name:'PO₄³⁻',k:94.97/30.97},
+  lambda:'880 nm',stock:'100 ppm P',working:4,flask:100,sample:25,wait:'20 min',
+  stds:[.04,.08,.12,.16,.2,.4,.6,.8,1,1.2],
+  limit:'Handout: drinking water up to 0.3 mg/L; algae rarely grow below 0.05 mg/L.',
+  ex:[.033,.056,.090,.114,.146,.281,.431,.561,.708,.840],exS:[.188,.097],
+  reagents:[
+   {id:'p1',name:'Stock solution A · 100 ppm P',formula:'Potassium dihydrogen phosphate · KH₂PO₄',vol:250,u:'mL',
+    amt:v=>[[100*v/1e6*136.09/30.97,4,'g KH₂PO₄']],
+    steps:v=>[`Weigh ${f(100*v/1e6*136.09/30.97,4)} g KH₂PO₄ (about 0.11 g for 250 mL).`,`Transfer to a ${v}-mL volumetric flask and dissolve in about ${Math.round(v*.5)} mL dist. water.`,'Make up to the mark, stopper and invert 10–15 times.'],
+    special:['Dry the KH₂PO₄ at 105 °C and cool in a desiccator.','Record the exact mass: real ppm P = mass (g) × 227,600 ÷ volume (mL).','Label it ppm P. As PO₄³⁻ it is 307 ppm.'],
+    store:'Clean bottle in the fridge; keeps a few weeks.',need:(V,m)=>V.p2*4/100*m},
+   {id:'p2',name:'Working solution B · 4 ppm P',formula:'From stock solution A',vol:250,u:'mL',
+    amt:v=>[[v*4/100,1,'mL of stock A']],
+    steps:v=>[`Pipette ${f(v*4/100,1)} mL of stock A with a volumetric pipette.`,`Transfer to a ${v}-mL volumetric flask.`,'Make up to the mark, stopper and invert.'],
+    special:['Prepare fresh on the lab day.','No phosphate detergents on any glassware: they ruin the low standards.'],
+    store:'Make on the day; do not keep.',
+    need:(V,m,E)=>E.stds.reduce((a,c)=>a+c*E.flask/E.working,0)*m},
+   {id:'p3',name:'Sulfuric acid · 2.5 M',formula:'Conc. sulfuric acid · H₂SO₄ (98%, 18.4 M)',vol:1000,u:'mL',
+    amt:v=>[[2.5*v/18.4,0,'mL conc. H₂SO₄']],
+    steps:v=>[`Put about ${Math.round(v*.65)} mL dist. water in a beaker (ice bath helps).`,`Add ${f(2.5*v/18.4,0)} mL conc. H₂SO₄ slowly, in small portions, stirring.`,'Let it cool to room temperature.',`Transfer to a ${v}-mL volumetric flask, rinse in, make up to the mark.`],
+    special:['Always acid into water, never water into acid. It gets very hot.','Fume hood, gloves, goggles.','If the bottle is 95–96%, use about 3% more acid.'],
+    store:'Glass bottle; keeps indefinitely.',need:(V,m)=>V.p7*.5},
+   {id:'p4',name:'Potassium antimony tartrate',formula:'Trihydrate · C₈H₄K₂O₁₂Sb₂·3H₂O',vol:500,u:'mL',
+    amt:v=>[[2.742*v/1000,3,'g']],
+    steps:v=>[`Weigh ${f(2.742*v/1000,3)} g.`,`Dissolve in about ${Math.round(v*.8)} mL dist. water.`,`Make up to ${v} mL in a volumetric flask.`],
+    special:['Same compound as K(SbO)C₄H₄O₆·½H₂O, written as a double unit: the mass is unchanged.'],
+    store:'Stoppered glass bottle, away from light; keeps months.',need:(V,m)=>V.p7*.05},
+   {id:'p5',name:'Ammonium molybdate',formula:'Tetrahydrate · (NH₄)₆Mo₇O₂₄·4H₂O',vol:250,u:'mL',
+    amt:v=>[[40*v/1000,2,'g']],
+    steps:v=>[`Weigh ${f(40*v/1000,2)} g.`,`Dissolve in about ${Math.round(v*.7)} mL dist. water; stir, do not heat.`,`Make up to ${v} mL in a volumetric flask.`],
+    special:['Dissolves slowly: stir and wait a few minutes.','The handout formula Mo₇O₆ is a typo; correct is Mo₇O₂₄.'],
+    store:'Away from light. Discard if cloudy or a white solid forms.',need:(V,m)=>V.p7*.15},
+   {id:'p6',name:'Ascorbic acid · 0.1 M',formula:'Ascorbic acid · C₆H₈O₆',vol:300,u:'mL',
+    amt:v=>[[17.6*v/1000,2,'g']],
+    steps:v=>[`Weigh ${f(17.6*v/1000,2)} g.`,`Dissolve and make up to ${v} mL with dist. water.`],
+    special:['Not stable: make fresh, or keep in the fridge up to about a week.','Only half of it goes into the combined reagent; 150 mL is enough.'],
+    store:'Fridge, about 1 week.',need:(V,m)=>V.p7*.3},
+   {id:'p7',name:'Combined reagent',formula:'Acid + tartrate + molybdate + ascorbic acid (10 : 1 : 3 : 6)',vol:500,u:'mL',
+    amt:v=>[[v*.5,0,'mL 2.5 M H₂SO₄'],[v*.05,1,'mL tartrate'],[v*.15,1,'mL molybdate'],[v*.3,0,'mL ascorbic acid']],
+    steps:v=>[`Measure ${f(v*.5,0)} mL 2.5 M H₂SO₄ into a plastic bottle.`,`Add ${f(v*.05,1)} mL potassium antimony tartrate and mix.`,`Add ${f(v*.15,1)} mL ammonium molybdate and mix.`,`Add ${f(v*.3,0)} mL ascorbic acid and shake well.`],
+    special:['Mix in this order, shaking after each addition.','All parts at room temperature first.','Use within about 4 hours: make it just before the lab.'],
+    store:'Plastic bottle; use the same morning.',need:(V,m)=>FLASKS*13*m}
+  ],
+  plan:[[.04,.08],[.12,.16],[.2,.4],[.6,.8],[1,1.2]],
+  bottle:'100-mL volumetric flask',
+  rows:(a,b)=>{const va=a*100/4,vb=b*100/4,w=x=>x>=25?'about 40 mL':'about 50 mL';return[
+   ['Start with',`${f(va,0)} mL working soln.`,`${f(vb,0)} mL working soln.`,'25 mL fresh water','25 mL sea water','–'],
+   ['Add',`${w(va)} dist. water`,`${w(vb)} dist. water`,'50 mL dist. water','50 mL dist. water','50 mL dist. water'],
+   ['Add','13 mL combined','13 mL combined','13 mL combined','13 mL combined','13 mL combined'],
+   ['Then','Shake, make up to mark','Shake, make up to mark','Shake, make up to mark','Shake, make up to mark','Shake, make up to mark']]},
+  steps:[
+   ['Label 5 × 100-mL volumetric flasks: Std A, Std B, Fresh, Sea, Blank.'],
+   ['Pipette the working solution and samples into the flasks as in the table, then add dist. water (do not fill to the mark yet).'],
+   ['Add 13 mL combined reagent to each flask with a 25-mL measuring cylinder, starting with the lowest standard. Shake well.'],
+   ['Make up to the mark with dist. water, stopper and invert 10 times.'],
+   ['Wait 20 minutes for the blue colour. Read before 30 minutes.',1200],
+   ['Zero the spectrophotometer with your blank at 880 nm in a 1-cm cuvette. Read Std A, Std B, then the samples.'],
+   ['Write your two standard absorbances on the board for the class and enter all readings below.']]
+ }
+};
+
+const KEY='utasLabGuide1';
+let S={exp:'nitrate',role:'tech',group:1,spare:20,vols:{},done:{},steps:{},res:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+for(const k in EXP){S.vols[k]=S.vols[k]||{};for(const r of EXP[k].reagents)if(!(r.id in S.vols[k]))S.vols[k][r.id]=r.vol;
+ if(!S.res[k])S.res[k]={std:EXP[k].ex.slice(),s:EXP[k].exS.slice(),example:true}}
+const E=()=>EXP[S.exp];
+
+$('expSeg').innerHTML=Object.keys(EXP).map(k=>`<button type="button" id="e-${k}" data-exp="${k}">${EXP[k].name}</button>`).join('');
+
+/* ---------- rack ---------- */
+const rack=$('rack');
+const drawRack=()=>{
+ const e=E(),W=rack.clientWidth,H=rack.clientHeight,n=11,narrow=W<520;
+ const gap=W/n,fw=Math.min(gap*.62,46),base=H-62;
+ const max=e.stds[e.stds.length-1];
+ let s='';
+ const list=[{c:0,lab:'Blank',g:0}].concat(e.stds.map((c,i)=>({c,lab:narrow&&c<1?String(c).replace(/^0/,''):String(c),g:Math.floor(i/2)+1})));
+ list.forEach((it,i)=>{
+  const x=gap*i+gap/2,sel=it.g===S.group&&S.role==='stu',bulb=fw/2,neckW=fw*.28,top=14;
+  const cy=base-bulb, op=it.c===0?0.06:0.12+0.85*it.c/max;
+  s+=`<g data-g="${it.g}" style="cursor:${it.g?'pointer':'default'}">`;
+  s+=`<rect x="${x-neckW/2}" y="${top}" width="${neckW}" height="${cy-bulb*.8-top}" rx="2" fill="var(--panel)" stroke="var(--mute)" stroke-width="1.5"/>`;
+  s+=`<line x1="${x-neckW/2-3}" x2="${x+neckW/2+3}" y1="${top+(cy-bulb-top)*.45}" y2="${top+(cy-bulb-top)*.45}" stroke="var(--mute)" stroke-width="1.2"/>`;
+  s+=`<ellipse cx="${x}" cy="${cy}" rx="${bulb}" ry="${bulb}" fill="var(--panel)" stroke="${sel?e.color:'var(--mute)'}" stroke-width="${sel?3:1.5}"/>`;
+  s+=`<ellipse class="liq" cx="${x}" cy="${cy}" rx="${bulb-3}" ry="${bulb-3}" fill="${e.color}" fill-opacity="${op}"/>`;
+  s+=`<ellipse cx="${x-bulb*.35}" cy="${cy-bulb*.35}" rx="${bulb*.18}" ry="${bulb*.28}" fill="#fff" fill-opacity=".45"/>`;
+  s+=`<text x="${x}" y="${base+20}" text-anchor="middle" font-size="13" font-weight="${sel?700:500}">${it.lab}</text></g>`;
+ });
+ for(let g=1;g<=5;g++){
+  const x1=gap*(2*g-1)+gap*.15,x2=gap*(2*g+1)-gap*.15,y=base+32,sel=g===S.group&&S.role==='stu';
+  s+=`<g data-g="${g}" style="cursor:pointer"><path d="M${x1} ${y-5}V${y}H${x2}V${y-5}" fill="none" stroke="${sel?e.color:'var(--mute)'}" stroke-width="${sel?3:1.5}"/>`;
+  s+=`<text x="${(x1+x2)/2}" y="${y+19}" text-anchor="middle" font-size="13" font-weight="700" ${sel?`style="fill:${e.color}"`:''}>${narrow?'G'+g:'Group '+g}</text></g>`;
+ }
+ s+=`<text x="${gap/2}" y="${base+52}" text-anchor="middle" font-size="13" style="fill:var(--mute)">all</text>`;
+ if(!narrow)s+=`<text x="${W-4}" y="12" text-anchor="end" font-size="13" style="fill:var(--mute)">${e.unit}</text>`;
+ rack.innerHTML=`<svg role="img" aria-label="Flask rack">${s}</svg>`;
+};
+const roRack=new ResizeObserver(drawRack);roRack.observe(rack);
+rack.addEventListener('click',ev=>{const g=ev.target.closest('[data-g]');if(g&&+g.dataset.g){S.group=+g.dataset.g;S.role='stu';save();render()}});
+
+/* ---------- technician ---------- */
+const cardHTML=r=>{const v=S.vols[S.exp][r.id],idx=E().reagents.indexOf(r)+1;
+ return `<article class="card${S.done[r.id]?' done':''}" id="card-${r.id}">
+ <div class="chead"><div class="num">${idx}</div><div class="t"><h3>${r.name}</h3><div class="formula">${r.formula}</div></div></div>
+ <div class="volrow"><label for="v-${r.id}">Volume to prepare</label><span class="inp"><input id="v-${r.id}" data-v="${r.id}" type="number" min="1" step="any" value="${v}"><span>${r.u}</span></span></div>
+ <div class="calc" id="calc-${r.id}"></div>
+ <div class="special"><h4>Special technique</h4><ul>${r.special.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="store">Storage: ${r.store}</div>${r.fix?`<div class="fix">${r.fix}</div>`:''}
+ <label class="tick"><input type="checkbox" data-done="${r.id}" ${S.done[r.id]?'checked':''}> Prepared and labelled</label></article>`};
+const calcHTML=r=>{const v=+S.vols[S.exp][r.id]||0;
+ return `<div class="amts">${r.amt(v).map(([x,d,l])=>`<div class="amt"><b>${f(x,d)}</b><span>${l}</span></div>`).join('')}</div>
+ <ol class="steps">${r.steps(v).map(x=>`<li>${x}</li>`).join('')}</ol>`};
+const updCalc=()=>{for(const r of E().reagents)$('calc-'+r.id).innerHTML=calcHTML(r);updQty();updProg()};
+const updProg=()=>{const rs=E().reagents,d=rs.filter(r=>S.done[r.id]).length;$('pfill').style.width=(100*d/rs.length)+'%';$('ptxt').textContent=`${d} of ${rs.length} ready`};
+const updQty=()=>{const e=E(),V=S.vols[S.exp],m=1+(+S.spare||0)/100;
+ let h='<thead><tr><th>Solution</th><th class="n">Prepared</th><th class="n">Needed</th><th style="width:28%">Use</th><th>Status</th></tr></thead><tbody>';
+ for(const r of e.reagents){const have=r.have?r.have(+V[r.id]):+V[r.id],need=r.need(V,m,e),u=r.needU||(r.u==='g NaCl'?'g':r.u),p=Math.min(100,100*need/(have||1)),ok=have>=need;
+  h+=`<tr><td>${r.name.split(' · ')[0]}</td><td class="n">${f(have,0)} ${u}</td><td class="n">${f(need,need<20?1:0)} ${u}</td><td><div class="meter"><i style="width:${p}%;background:${ok?'var(--ok)':'var(--bad)'}"></i></div></td><td class="${ok?'st-ok':'st-bad'}">${ok?'OK':'Make more'}</td></tr>`}
+ h+=`<tr><td>Fresh / sea water sample</td><td class="n">–</td><td class="n">${f(e.sample*5*m,0)} mL each</td><td></td><td class="st-ok">Collect</td></tr></tbody>`;
+ $('qty').innerHTML=h};
+const renderTech=()=>{const e=E();$('cards').innerHTML=e.reagents.map(cardHTML).join('');$('spare').value=S.spare;
+ $('plan').innerHTML='<thead><tr><th>Group</th><th class="n">Std A</th><th class="n">mL</th><th class="n">Std B</th><th class="n">mL</th></tr></thead><tbody>'+
+  e.plan.map(([a,b],i)=>`<tr><td>Group ${i+1}</td><td class="n">${a}</td><td class="n">${f(a*e.flask/e.working,1)}</td><td class="n">${b}</td><td class="n">${f(b*e.flask/e.working,1)}</td></tr>`).join('')+
+  `<tr><td><b>Total</b></td><td></td><td></td><td></td><td class="n"><b>${f(e.stds.reduce((s,c)=>s+c*e.flask/e.working,0),1)} mL</b></td></tr></tbody>`;
+ $('planNote').textContent=`Standards in ${e.unit}, made up to ${e.flask} mL from the ${e.working} ppm working solution. Each group also makes fresh water, sea water and a blank.`;
+ updCalc()};
+$('cards').addEventListener('input',ev=>{const id=ev.target.dataset.v;if(!id)return;const v=parseFloat(ev.target.value);if(!(v>0))return;S.vols[S.exp][id]=v;save();updCalc()});
+$('cards').addEventListener('change',ev=>{const id=ev.target.dataset.done;if(!id)return;S.done[id]=ev.target.checked;save();$('card-'+id).classList.toggle('done',ev.target.checked);updProg()});
+$('spare').addEventListener('input',ev=>{const v=parseFloat(ev.target.value);S.spare=v>=0?v:0;save();updQty()});
+$('resetTicks').addEventListener('click',()=>{for(const r of E().reagents)delete S.done[r.id];save();renderTech()});
+
+/* ---------- student ---------- */
+const timers={};
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const renderStu=()=>{const e=E(),[a,b]=e.plan[S.group-1];
+ $('groupbar').innerHTML=e.plan.map((p,i)=>`<button type="button" class="gbtn" id="g-${i+1}" data-grp="${i+1}" aria-pressed="${S.group===i+1}">Group ${i+1} · ${p[0]} &amp; ${p[1]}</button>`).join('');
+ $('stuSub').textContent=`Group ${S.group} makes ${a} and ${b} ${e.unit}, plus fresh water, sea water and a blank, each in a ${e.bottle}.`;
+ const heads=['',`Std A · ${a}`,`Std B · ${b}`,'Fresh water','Sea water','Blank'];
+ $('flasktab').innerHTML=`<thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+e.rows(a,b).map((r,i)=>`<tr class="${i===0?'std':''}">${r.map((c,j)=>j?`<td class="c">${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')+'</tbody>';
+ const st=S.steps[S.exp+S.group]||{};
+ $('steps').innerHTML=e.steps.map(([t,sec],i)=>`<li class="${st[i]?'on':''}" id="st-${i}"><input type="checkbox" data-st="${i}" aria-label="Step ${i+1} done" ${st[i]?'checked':''}><div class="stxt"><b>${i+1}.</b> ${t}</div>${sec?`<div class="timer"><b id="tm-${i}">${fmtT(timers[S.exp+i]?.left??sec)}</b><button class="btn" type="button" data-tm="${i}" data-sec="${sec}">${timers[S.exp+i]?.run?'Pause':'Start'}</button><button class="btn" type="button" data-tr="${i}" data-sec="${sec}" aria-label="Reset timer">Reset</button></div>`:''}</li>`).join('');
+ renderRes()};
+$('groupbar').addEventListener('click',ev=>{const g=ev.target.closest('[data-grp]');if(!g)return;S.group=+g.dataset.grp;save();renderStu();drawRack()});
+$('steps').addEventListener('change',ev=>{const i=ev.target.dataset.st;if(i==null)return;const k=S.exp+S.group;S.steps[k]=S.steps[k]||{};S.steps[k][i]=ev.target.checked;save();$('st-'+i).classList.toggle('on',ev.target.checked)});
+$('steps').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ const i=b.dataset.tm??b.dataset.tr,k=S.exp+i,sec=+b.dataset.sec;timers[k]=timers[k]||{left:sec,run:false,id:0};const t=timers[k];
+ const show=()=>{const el=$('tm-'+i);if(el&&S.exp+i===k){el.textContent=fmtT(t.left);el.classList.toggle('end',t.left===0)}};
+ if(b.dataset.tr!=null){clearInterval(t.id);t.run=false;t.left=sec;show();const sb=b.previousElementSibling;if(sb)sb.textContent='Start';return}
+ if(t.run){clearInterval(t.id);t.run=false;b.textContent='Start';return}
+ if(t.left===0)t.left=sec;t.run=true;b.textContent='Pause';
+ t.id=setInterval(()=>{t.left=Math.max(0,t.left-1);show();if(t.left===0){clearInterval(t.id);t.run=false;const bb=document.querySelector(`[data-tm="${i}"]`);if(bb)bb.textContent='Start'}},1000)});
+
+/* ---------- results ---------- */
+const fit=(xs,ys)=>{const n=xs.length;if(n<2)return null;const mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;
+ let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2;syy+=(ys[i]-my)**2}
+ if(!sxx)return null;const m=sxy/sxx,b=my-m*mx;return{m,b,r2:syy?sxy*sxy/(sxx*syy):1}};
+const calc=()=>{const e=E(),R=S.res[S.exp],xs=[],ys=[];e.stds.forEach((c,i)=>{const a=parseFloat(R.std[i]);if(Number.isFinite(a)){xs.push(c);ys.push(a)}});
+ const F=fit(xs,ys),DF=e.flask/e.sample,amax=ys.length?Math.max(...ys):0;
+ const samp=['Fresh water','Sea water'].map((n,i)=>{const a=parseFloat(R.s[i]);if(!F||!Number.isFinite(a))return{n,a};const inF=(a-F.b)/F.m;return{n,a,inF,orig:inF*DF,alt:inF*DF*e.alt.k,hi:a>amax,lo:inF<e.stds[0]}});
+ return{e,F,xs,ys,samp,DF}};
+const renderRes=()=>{const e=E(),R=S.res[S.exp];
+ $('exNote').textContent=R.example?'Example readings are loaded so you can see how it works. Replace them with your class readings.':'';
+ $('absTab').innerHTML=`<thead><tr><th>Solution</th><th class="n">${e.unit}</th><th>Absorbance</th></tr></thead><tbody>`+
+  e.stds.map((c,i)=>`<tr><td>G${Math.floor(i/2)+1} · Std ${i%2?'B':'A'}</td><td class="n">${c}</td><td><span class="inp absin"><input id="a-${i}" data-a="${i}" type="number" step="0.001" inputmode="decimal" value="${esc(R.std[i]??'')}" aria-label="Absorbance of ${c} ${e.unit}"></span></td></tr>`).join('')+
+  ['Fresh water','Sea water'].map((n,i)=>`<tr><td><b>${n}</b></td><td class="n">?</td><td><span class="inp absin"><input id="s-${i}" data-s="${i}" type="number" step="0.001" inputmode="decimal" value="${esc(R.s[i]??'')}" aria-label="Absorbance of ${n}"></span></td></tr>`).join('')+'</tbody>';
+ updRes()};
+const curve=$('curve');
+const drawCurve=()=>{const {e,F,xs,ys,samp}=calc(),W=curve.clientWidth,H=curve.clientHeight;if(!W)return;
+ const nice=(v,n)=>{const r=v/n,p=10**Math.floor(Math.log10(r)),st=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=r);return{st,max:Math.ceil(v/st)*st}};
+ const nt=W<520?4:5,NX=nice(e.stds[e.stds.length-1]*1.02,nt),NY=nice(Math.max(.1,...ys,...samp.map(s=>s.a||0))*1.05,nt);
+ const L=52,Rm=18,T=26,B=40,xmax=NX.max,ymax=NY.max;
+ const X=x=>L+(W-L-Rm)*x/xmax,Y=y=>H-B-(H-B-T)*y/ymax;let s='';
+ const dp=v=>v<.1?3:v<1?2:v<10?1:0;
+ for(let yv=0;yv<=ymax+1e-9;yv+=NY.st)s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(yv)+4}" text-anchor="end" font-size="13">${yv.toFixed(dp(NY.st))}</text>`;
+ for(let xv=0;xv<=xmax+1e-9;xv+=NX.st)s+=`<text x="${X(xv)}" y="${H-B+18}" text-anchor="middle" font-size="13">${xv.toFixed(dp(NX.st))}</text>`;
+ s+=`<text x="${(L+W-Rm)/2}" y="${H-4}" text-anchor="middle" font-size="13" style="fill:var(--mute)">${e.unit}</text>`;
+ s+=`<text x="4" y="14" font-size="13" style="fill:var(--mute)">Absorbance</text>`;
+ if(F)s+=`<line x1="${X(0)}" y1="${Y(Math.max(0,F.b))}" x2="${X(xmax)}" y2="${Y(F.m*xmax+F.b)}" stroke="${e.color}" stroke-width="2.5"/>`;
+ xs.forEach((x,i)=>s+=`<circle cx="${X(x)}" cy="${Y(ys[i])}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`);
+ samp.forEach((p,i)=>{if(p.inF==null)return;const cx=X(Math.max(0,Math.min(xmax,p.inF))),cy=Y(p.a);
+  s+=`<path d="M${cx} ${cy}V${H-B}" stroke="${e.color}" stroke-dasharray="4 4"/><rect x="${cx-6}" y="${cy-6}" width="12" height="12" transform="rotate(45 ${cx} ${cy})" fill="${e.color}"/>`;
+  s+=`<text x="${cx+(i?-10:10)}" y="${cy-10}" text-anchor="${i?'end':'start'}" font-size="13" font-weight="700">${i?'Sea':'Fresh'}</text>`});
+ curve.innerHTML=`<svg role="img" aria-label="Calibration curve">${s}</svg>`};
+const roCurve=new ResizeObserver(drawCurve);roCurve.observe(curve);
+const updRes=()=>{const {e,F,samp,DF,xs}=calc();
+ let k='';
+ if(!F){k=`<div class="kpi"><span>Calibration</span><b>–</b><small>Enter at least 2 standards</small></div>`}
+ else{k+=`<div class="kpi"><span>R²</span><b>${F.r2.toFixed(4)}</b><small>${F.r2>=.995?'Good straight line':F.r2>=.98?'Acceptable':'Check readings'} · ${xs.length} points</small></div><div class="kpi"><span>Equation</span><b style="font-size:18px">A = ${F.m.toFixed(4)}C ${F.b<0?'−':'+'} ${Math.abs(F.b).toFixed(4)}</b><small>slope · intercept</small></div>`;
+  samp.forEach(p=>{k+=p.orig==null?`<div class="kpi"><span>${p.n}</span><b>–</b><small>Enter absorbance</small></div>`:
+   `<div class="kpi"><span>${p.n}</span><b class="big">${f(p.orig,e.flask===100?3:2)}</b><small>${e.unit} · ${f(p.alt,e.flask===100?3:2)} ${e.alt.name === 'PO₄³⁻'?'mg PO₄³⁻/L':'mg NO₃⁻-N/L'}</small>${p.hi?'<small class="flag">Above the top standard: dilute and repeat</small>':''}${p.lo?'<small class="flag">Below the lowest standard: less reliable</small>':''}</div>`})}
+ $('kpis').innerHTML=k;
+ $('resNote').textContent=`Sample = concentration from the curve × ${DF} (${e.sample} mL made up to ${e.flask} mL). ${e.limit}`;
+ drawCurve()};
+$('absTab').addEventListener('input',ev=>{const R=S.res[S.exp],v=ev.target.value;if(ev.target.dataset.a!=null)R.std[+ev.target.dataset.a]=v;else if(ev.target.dataset.s!=null)R.s[+ev.target.dataset.s]=v;else return;
+ if(R.example){R.example=false;$('exNote').textContent=''}save();updRes()});
+$('clearRes').addEventListener('click',()=>{S.res[S.exp]={std:Array(10).fill(''),s:['',''],example:false};save();renderRes()});
+$('exRes').addEventListener('click',()=>{const e=E();S.res[S.exp]={std:e.ex.slice(),s:e.exS.slice(),example:true};save();renderRes()});
+$('copyRes').addEventListener('click',async ev=>{const {e,F,samp,DF}=calc(),b=ev.currentTarget;
+ const lines=[`${e.full} – Group ${S.group}`,`Wavelength ${e.lambda}`,...e.stds.map((c,i)=>`${c} ${e.unit}: A = ${S.res[S.exp].std[i]||'-'}`),
+  F?`Slope ${F.m.toFixed(4)}, intercept ${F.b.toFixed(4)}, R² ${F.r2.toFixed(4)}`:'No calibration yet',
+  ...samp.map(p=>`${p.n}: A = ${Number.isFinite(p.a)?p.a:'-'} → ${p.orig!=null?f(p.orig,3)+' '+e.unit+' ('+f(p.alt,3)+' mg/L '+e.alt.name+')':'-'}`),`Dilution factor ${DF}`];
+ try{await navigator.clipboard.writeText(lines.join('\n'));b.textContent='Copied'}catch(err){b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent='Copy results',1800)});
+
+/* ---------- shell ---------- */
+const render=()=>{const e=E();document.documentElement.style.setProperty('--acc',e.color);
+ document.documentElement.style.setProperty('--acc-soft',`light-dark(${e.soft},color-mix(in srgb,${e.color} 22%,#0a1330))`);
+ $('sub').textContent=e.sub;
+ for(const k in EXP)$('e-'+k).setAttribute('aria-pressed',S.exp===k);
+ $('r-tech').setAttribute('aria-pressed',S.role==='tech');$('r-stu').setAttribute('aria-pressed',S.role==='stu');
+ $('facts').innerHTML=[['Wavelength',e.lambda],['Stock',e.stock],['Working',`${e.working} ppm`],['Flask',`${e.flask} mL`],['Sample',`${e.sample} mL · ×${e.flask/e.sample}`],['Colour time',e.wait]].map(([a,b])=>`<div class="fact"><span>${a}</span><b>${b}</b></div>`).join('');
+ $('tech').classList.toggle('hide',S.role!=='tech');$('stu').classList.toggle('hide',S.role!=='stu');
+ if(S.role==='tech')renderTech();else renderStu();
+ drawRack()};
+$('expSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-exp]');if(!b)return;S.exp=b.dataset.exp;save();render()});
+$('roleSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-role]');if(!b)return;S.role=b.dataset.role;save();render()});
+render();
+}
+</script>
+</body>
+</html>
