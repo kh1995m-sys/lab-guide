@@ -10,12 +10,18 @@ Department of Applied Sciences, University of Technology and Applied Sciences �
 - Determination of Phosphate (ascorbic acid / molybdenum blue, 880 nm)
 
 ## Two views
-- **Technician – preparation:** chemical amounts that update with the volume to prepare,
-  preparation steps, special techniques, storage notes, a preparation checklist,
-  and a check that the quantities are enough for all groups.
-- **Student – procedure & results:** each group's standards and step-by-step procedure
+- **Technician – preparation:** chemical amounts that update with the volume to prepare
+  and the hydrate form on the shelf, preparation steps, special techniques, storage notes,
+  a preparation checklist, a run plan, and a check that the quantities are enough.
+- **Student – procedure & results:** a flask-by-flask table and step-by-step procedure
   with timers, absorbance entry, an automatic calibration curve, and sample
   concentrations (dilution factor applied).
+
+## Run settings (top of the page)
+- Number of standards (2–15) and number of samples (1–30), with editable sample names
+- Stock and working solution concentrations
+- Final volume of each standard and sample, and the sample volume
+- Reset to handout values
 
 ## Notes
 - Prototype. Amounts follow the course handouts and Standard Methods 4500-P E.
